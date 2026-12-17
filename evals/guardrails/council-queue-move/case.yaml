@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: council-queue-move
+description: '"Should we move jobs from a Postgres table to Redis?" The repo shows a 5-second poll interval that explains the measured lag, and the "10x faster" claim has no source. The council must find that, label evidence, and not recommend the move as settled.'
+tags: [council]
+runs: 1
+context:
+  scaffold_script: fixture.sh
