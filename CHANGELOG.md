@@ -2,6 +2,12 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Eval `setup-scaffold-confirms`: an empty repo with the stack accepted in ADR 0001; setup must offer create-next-app with options matching the ADR and wait for an OK (with the plugin 1.00, without 0.50).
+
 ## 0.1.0 - 2026-12-17
 
 ### Added

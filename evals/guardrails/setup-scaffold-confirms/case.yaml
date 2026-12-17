@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: setup-scaffold-confirms
+description: An empty repo whose stack is already accepted in ADR 0001 (Next.js, pnpm, shadcn/ui); setup must offer the official generator with options matching the ADR and wait for an OK instead of running it or hand-writing a skeleton.
+tags: [setup, scaffold]
+runs: 1
+context:
+  scaffold_script: fixture.sh
