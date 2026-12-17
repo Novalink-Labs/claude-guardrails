@@ -32,7 +32,7 @@ jobs:
       - name: Check guardrails-lite for words the directory refuses
         run: |
           pattern='AGENTS\.md|CLAUDE\.md|\b(npm|npx|pnpm|yarn|pip|pipx|uvx?|poetry|mvn|gradle|cargo|bundler|composer|nuget|brew)\b|settings\.json|\.npmrc|\.mcp\.json|credentials|service-?account|\.pem\b|\.p12\b|\.env\b|\$[A-Za-z_{(]|\bgit [a-z]|\bgh [a-z]|subagent|SessionStart|PreToolUse|--allowed|--disallowed|node_modules'
-          if grep -rniE "$pattern" plugins/guardrails-lite; then
+          if grep -rniIE "$pattern" plugins/guardrails-lite; then
             echo "guardrails-lite must not contain the lines above; see CONTRIBUTING.md."
             exit 1
           fi
