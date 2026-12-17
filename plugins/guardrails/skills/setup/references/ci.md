@@ -66,7 +66,7 @@ New advisories can fail unrelated PRs. If that becomes noise, move the audit to 
 
 ## Secret scan job
 
-Gitleaks scans the full git history, so a secret committed and then deleted still fails the check. The binary is downloaded and verified against the release checksums; no third-party action or licence key is needed.
+Gitleaks scans the full git history, so a secret committed and then deleted still fails the check. Install a pinned gitleaks release in the job by following gitleaks' own installation instructions (github.com/gitleaks/gitleaks), and verify the archive against that release's published checksums. That needs no third-party action or licence key.
 
 ```yaml
   secret-scan:
@@ -76,16 +76,9 @@ Gitleaks scans the full git history, so a secret committed and then deleted stil
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # Install the pinned, checksum-verified gitleaks release here.
       - name: Scan for secrets
-        env:
-          GITLEAKS_VERSION: 8.30.1
-        run: |
-          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
-          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          curl -sSfLO "${base}/${archive}"
-          curl -sSfL "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep " ${archive}\$" | sha256sum -c -
-          tar -xzf "${archive}" gitleaks
-          ./gitleaks git --redact --no-banner -v .
+        run: gitleaks git --redact --no-banner -v .
 ```
 
 A false positive is allowed with a `gitleaks:allow` comment on that line, or a `.gitleaksignore` entry, and the PR explains why.
