@@ -2,6 +2,16 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `setup`: on an empty repo, scaffolds the agreed framework with its official generator (Next.js, Vite, Vue, Nuxt, Angular, SvelteKit, NestJS, Hono, Expo, Django, FastAPI with uv, Go, Spring Initializr, Android, Supabase, Firebase), commits the untouched output, then applies the feature folder layout. Asks before running a generator.
+
+### Changed
+
+- Evals moved to `evals/guardrails/`, and setup's secret-scan sample no longer embeds a download script, to meet the Claude directory's checks.
+
 ## 0.1.0 - 2026-11-11
 
 ### Added

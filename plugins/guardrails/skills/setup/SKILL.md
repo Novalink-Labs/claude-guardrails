@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a repository so AI-assisted work follows specs, decision records and team rules instead of vibe coding. Works for any stack (Node, NestJS, Express, Next.js, React, Vue, React Native, Python, Go, JVM, Supabase or Firebase, monorepos). Writes AGENTS.md with a feature folder structure and the stack's best practices, CLAUDE.md importing it, the AI usage rules, docs/adr with the first decision records, a git workflow (branch names, Conventional Commits, squash merges, branch protection), a PR template, CI checks, secret scanning and dependency updates. On an existing or vibe-coded codebase it audits first and drafts ADRs for decisions already baked into the code. Use when starting a repo, onboarding an existing codebase, or when someone asks to set up the repo, add guardrails or standards, or stop the vibe coding.
+description: Set up a repository so AI-assisted work follows specs, decision records and team rules instead of vibe coding. Works for any stack (Node, NestJS, Express, Next.js, React, Vue, React Native, Python, Go, JVM, Supabase or Firebase, monorepos). Writes AGENTS.md with a feature folder structure and the stack's best practices, CLAUDE.md importing it, the AI usage rules, docs/adr with the first decision records, a git workflow (branch names, Conventional Commits, squash merges, branch protection), a PR template, CI checks, secret scanning and dependency updates. On an empty repo it scaffolds the agreed framework with its official generator and applies the folder structure. On an existing or vibe-coded codebase it audits first and drafts ADRs for decisions already baked into the code. Use when starting a repo, onboarding an existing codebase, or when someone asks to set up the repo, add guardrails or standards, or stop the vibe coding.
 argument-hint: "[audit]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 AI-written code goes wrong when nobody wrote down what was decided: the agent decides on the fly, and every session decides differently. This skill fixes that at the repo level. It puts the rules where agents read them (`AGENTS.md`), the decisions where reviewers find them (`docs/adr/`), and the checks where nothing merges without them (CI and branch protection).
 
-It writes documents and configuration. It does not change application code.
+It writes documents and configuration. On a new repo it can also scaffold the app with the framework's own generator and shape it to the feature layout; on an existing codebase it never changes application code.
 
 ## Ground rules for this run
 
@@ -43,6 +43,8 @@ One message, only the gaps, asked as choices wherever there are real options (`r
 - For branch protection: is the repo public, or on a paid GitHub plan? Protection rules on private repos need GitHub Pro, Team or Enterprise.
 
 **Stack preferences.** If the stack isn't settled (a new repo, or an existing one missing a decision such as the database or the UI library), run the interview in `references/stack-defaults.md`: backend, database, data access, auth, frontend, UI library, mobile, hosting, tooling and constraints. Follow the team's preferences exactly. If they say "decide for me", recommend from the defaults in that file, one line of reasoning per choice tied to their product, and wait for their OK. Record the result as ADRs (`Accepted`, or `Accepted (delegated)` when they handed you the choice). Never pick a stack silently.
+
+**Scaffold (New mode only).** Once the stack is recorded, ask whether to create the app now. If yes, follow `references/scaffold.md`: the framework's official generator, then the feature layout, each as its own commit. Do this before step 3, so AGENTS.md's commands come from the generated scripts. If they'd rather scaffold themselves, carry on and list it in the summary.
 
 ## 3. Write the guardrails
 
