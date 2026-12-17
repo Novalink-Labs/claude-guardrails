@@ -26,6 +26,10 @@ claude plugin eval plugins/guardrails --trust-plugin --scaffold --allow-tools Ba
 
 It makes real model calls on your own account, so run the cases you touched.
 
+## guardrails-lite (the Claude directory build)
+
+`plugins/guardrails-lite` is a copy of the plugin without `setup`, written so the Claude directory's word check accepts it from an unverified organization: no agent-file or settings-file names, package managers, shell or git commands, `$VARIABLES` or steps that start another agent. It drafts rules for the user instead of editing the repo's rules file. When you change a shared skill, make the same change there in those terms; CI fails if a refused word gets in.
+
 ## Writing a skill
 
 - One job per skill. The `description` says what it does and when to use it, in the words people actually type.

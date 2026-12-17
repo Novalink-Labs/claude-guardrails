@@ -1,0 +1,11 @@
+{
+  "name": "guardrails-lite",
+  "version": "0.1.0",
+  "description": "Stop vibe coding. Review PRs in depth against your repo's rules, record decisions as ADRs, settle hard choices with an evidence-first council, set a design language, clean up AI-style code, audit security and leaks, and gate releases.",
+  "author": {
+    "name": "Novalink Labs"
+  },
+  "repository": "https://github.com/Novalink-Labs/claude-guardrails",
+  "license": "MIT",
+  "keywords": ["code-review", "pr-review", "adr", "security", "release", "guardrails", "vibe-coding"]
+}
