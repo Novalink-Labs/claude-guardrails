@@ -52,7 +52,7 @@ For each changed function or component, walk the cases:
 - Secrets: no keys, tokens, passwords or connection strings in the diff, tests, fixtures, docs or screenshots (patterns in `../../security-audit/references/leak-patterns.md`). No new `.env` or key files tracked.
 - Exposure: responses return only intended fields (no password hashes, tokens, internal flags); errors don't leak stack traces or SQL; logs don't contain personal data or secrets; nothing secret in browser-exposed env vars or the mobile bundle.
 - Tokens stored in httpOnly cookies or secure storage, never local storage; CSRF handled for cookie auth.
-- Webhooks verify signatures and are idempotent. Uploads are type- and size-limited, with the type checked against the file's signature bytes (a declared `image/png` or a `.png` name proves nothing), and stored under server-generated names.
+- Webhooks verify signatures and are idempotent. Uploads are type- and size-limited, with the type checked against the file's signature bytes (a declared content type or a file extension proves nothing), and stored under server-generated names.
 - Exports: CSV and spreadsheet cells starting with `=`, `+`, `-`, `@`, tab or carriage return are escaped; values with commas, quotes or newlines are quoted.
 - Redirects: a `next` or return URL is parsed like the browser does and stays on this site.
 - Child records and later writes: in your head, read, edit or delete a child (document, note, entry) of a parent you can't see; edit an amount after sign-off; submit or approve an entry whose project closed or whose access ended. Each is refused. A bulk action skips the failing item instead of aborting.
