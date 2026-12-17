@@ -17,7 +17,14 @@ claude plugin validate --strict .
 claude plugin validate --strict plugins/guardrails
 ```
 
-Behaviour checks live in `plugins/guardrails/evals/`. `claude plugin eval plugins/guardrails` runs them; it makes real model calls on your own account, so run the cases you touched (`--case <glob>`).
+Behaviour checks live in `evals/guardrails/`, outside the plugin folder, because the Claude directory refuses shell scripts inside a submitted plugin. `claude plugin eval` only reads cases below the plugin root and rejects links, so copy them in (the copy is gitignored), edit cases in `evals/guardrails/`, and copy again before each run:
+
+```sh
+rm -rf plugins/guardrails/evals && cp -R evals/guardrails plugins/guardrails/evals
+claude plugin eval plugins/guardrails --trust-plugin --scaffold --allow-tools Bash --judge-model sonnet --case <glob>
+```
+
+It makes real model calls on your own account, so run the cases you touched.
 
 ## Writing a skill
 

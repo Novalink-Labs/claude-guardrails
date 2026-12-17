@@ -1,3 +1,5 @@
 .DS_Store
 node_modules/
 **/evals/results/
+plugins/guardrails/evals/
+evals/**/results/
