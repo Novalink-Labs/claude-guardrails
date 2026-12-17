@@ -2,21 +2,12 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
-
-### Added
-
-- `setup`: on an empty repo, scaffolds the agreed framework with its official generator (Next.js, Vite, Vue, Nuxt, Angular, SvelteKit, NestJS, Hono, Expo, Django, FastAPI with uv, Go, Spring Initializr, Android, Supabase, Firebase), commits the untouched output, then applies the feature folder layout. Asks before running a generator.
-
-### Changed
-
-- Evals moved to `evals/guardrails/`, and setup's secret-scan sample no longer embeds a download script, to meet the Claude directory's checks.
-
-## 0.1.0 - 2026-11-11
+## 0.1.0 - 2026-12-17
 
 ### Added
 
 - `setup`: repo guardrails for any stack: AGENTS.md with feature structure and platform best practices, AI usage policy, ADRs, stack interview with best-practice defaults, git workflow and branch protection, CI with coverage, secret scanning and PR-title check, Dependabot, PR template, audit mode for existing codebases.
+- `setup`: on an empty repo, scaffolds the agreed framework with its official generator (Next.js, Vite, Vue, Nuxt, Angular, SvelteKit, NestJS, Hono, Expo, Django, FastAPI with uv, Go, Spring Initializr, Android, Supabase, Firebase), commits the untouched output, then applies the feature folder layout. Asks before running a generator.
 - `adr`: decision records in a numbered, reviewable format.
 - `design-language`: category research, inspiration, component-library choice, design-language variants with previews, DESIGN.md and tokens; screen mode for single screens.
 - `pr-review`: readiness gate for docs, then an in-depth review with verified findings, coverage and a manual test list.
@@ -61,3 +52,7 @@ All notable changes to this project. Versions follow [semantic versioning](https
 - `pr-review` manual test list: odd input, double submit, clearing a field, totals compared across screens, and each role (and one that can't reach the change).
 - Eval `pr-review-off-happy-path`: an invoices branch that works on the happy path but carries seven of these bugs.
 - Eval `pr-review-security-rules`: a team-access branch that works on the happy path but carries seven of the security-scan bugs (unverified logout claims, invite tokens in the access log, notes that skip the invoice's visibility, a non-atomic code counter, trust proxy left at true, no page-size floor, reminders to a disabled author).
+
+### Notes
+
+- To meet the Claude directory's checks, evals live in `evals/guardrails/` outside the plugin folder, and setup's secret-scan sample points to gitleaks' own install instructions instead of a download script.
