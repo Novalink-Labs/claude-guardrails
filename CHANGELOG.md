@@ -7,6 +7,7 @@ All notable changes to this project. Versions follow [semantic versioning](https
 ### Added
 
 - Eval `setup-scaffold-confirms`: an empty repo with the stack accepted in ADR 0001; setup must offer create-next-app with options matching the ADR and wait for an OK (with the plugin 1.00, without 0.50).
+- Eval `council-queue-move`: "should we move jobs from Postgres to Redis?" where the repo shows a 5-second poll explaining the lag and the "10x faster" claim has no source (with the plugin 1.00, without 0.67; plain Claude reached the same verdict, the gap is the ledger and status format).
 
 ## 0.1.0 - 2026-12-17
 
